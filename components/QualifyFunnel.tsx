@@ -3,12 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-// ─── Replace with your Formspree form ID ───────────────────────────────────
-// 1. Go to https://formspree.io and create a free account
-// 2. Create a new form, copy the ID (e.g. "xpwzabcd")
-// 3. Paste it below
-const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'
-// ──────────────────────────────────────────────────────────────────────────
+
 
 type Answer = string | string[]
 
@@ -148,16 +143,15 @@ export default function QualifyFunnel() {
       qualified: isQualified ? 'YES' : 'NO',
     }
 
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      if (!res.ok) throw new Error('Submission failed')
-    } catch {
-      // In dev / before Formspree is configured, still show result
-      console.warn('Formspree not configured yet — showing result anyway.')
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ formType: 'qualify', ...payload }),
+    })
+    if (!res.ok) {
+      setSubmitError('Something went wrong. Please call us directly at (212) 555-0198.')
+      setSubmitting(false)
+      return
     }
 
     setQualified(isQualified)
@@ -439,10 +433,10 @@ export default function QualifyFunnel() {
               )}
 
               <a
-                href="tel:2125550198"
+                href="tel:9177738167"
                 className="flex items-center justify-center gap-2 w-full bg-navy text-white py-4 rounded-xl font-semibold text-base hover:bg-navy-700 transition-colors mb-3"
               >
-                📞 Call us to schedule — (212) 555-0198
+                📞 Call us to schedule — (917) 773-8167
               </a>
               <a
                 href="/#contact"

@@ -16,6 +16,8 @@ const services = [
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
   const [form, setForm] = useState({
     name: '',
     business: '',
@@ -31,10 +33,24 @@ export default function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  const handleSubmit = (e: React.MouseEvent) => {
+  const handleSubmit = async (e: React.MouseEvent) => {
     e.preventDefault()
-    // In production, wire this up to your form handler (e.g. Resend, Formspree, etc.)
-    setSubmitted(true)
+    if (!form.name || !form.email) return
+    setSubmitting(true)
+    setError('')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ formType: 'contact', ...form }),
+      })
+      if (!res.ok) throw new Error('Failed')
+      setSubmitted(true)
+    } catch {
+      setError('Something went wrong. Please call us at (212) 555-0198.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -60,7 +76,7 @@ export default function Contact() {
                 {
                   icon: '📞',
                   label: 'Phone',
-                  value: '(917) 773-8167',
+                  value: '(212) 555-0198',
                   sub: 'Mon–Sat, 8am–7pm',
                 },
                 {
@@ -92,7 +108,7 @@ export default function Contact() {
             <div className="mt-10 pt-10 border-t border-gray-200">
               <p className="text-sm text-gray-400 mb-3 font-medium">Emergency support available</p>
               <a
-                href="tel:917-773-8167"
+                href="tel:9177738167"
                 className="inline-flex items-center gap-2 bg-navy text-white px-6 py-3 rounded-xl font-semibold text-sm hover:bg-navy-700 transition-colors"
               >
                 📞 Call Now

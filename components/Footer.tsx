@@ -29,8 +29,8 @@ export default function Footer() {
           </div>
 
           {/* Phone */}
-          <a href="tel:2125550198" className="text-sm hover:text-white transition-colors">
-            📞 (212) 555-0198
+          <a href="tel:9177738167" className="text-sm hover:text-white transition-colors">
+            📞 (917) 773-8167
           </a>
         </div>
 
